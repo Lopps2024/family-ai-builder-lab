@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Family AI Builder Lab</title>
+  <meta name="description" content="A simple weekly lab to help a family of 4 build, ship, and learn with AI tools." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --panel:#0f1626;
+      --text:#e9eefc;
+      --muted:#a9b3cf;
+      --line:rgba(255,255,255,.10);
+      --accent:#7c5cff; /* one accent color */
+      --accent2: rgba(124,92,255,.18);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1080px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 15% 0%, var(--accent2), transparent 60%),
+        radial-gradient(900px 400px at 85% 10%, rgba(255,255,255,.06), transparent 55%),
+        radial-gradient(900px 400px at 50% 100%, rgba(124,92,255,.10), transparent 55%),
+        var(--bg);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 64px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:12px 14px;
+      border:1px solid var(--line);
+      background: rgba(15,22,38,.55);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px;
+      text-decoration:none;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(124,92,255,.18);
+    }
+    .navlinks{
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+    .navlinks a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid transparent;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+      font-size:14px;
+    }
+    .navlinks a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      border-color: var(--line);
+      transform: translateY(-1px);
+    }
+
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: rgba(15,22,38,.58);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(600px 140px at 20% 0%, rgba(124,92,255,.22), transparent 55%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .card > *{position:relative}
+
+    h1{
+      margin:0 0 10px 0;
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: -0.6px;
+      line-height:1.05;
+    }
+    .sub{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      font-size: 16px;
+      max-width: 62ch;
+    }
+    .pillrow{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 10px;
+    }
+    .pill{
+      font-size:13px;
+      color:var(--muted);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding:8px 10px;
+      border-radius: 999px;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .pill b{color:var(--text); font-weight:650}
+
+    .ctaRow{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top: 18px;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border:1px solid transparent;
+      text-decoration:none;
+      font-weight:700;
+      transition: transform .15s ease, filter .15s ease, background .15s ease, border-color .15s ease;
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btnPrimary{
+      background: var(--accent);
+      color: #0b0f17;
+      box-shadow: 0 14px 30px rgba(124,92,255,.28);
+    }
+    .btnPrimary:hover{transform: translateY(-1px); filter: brightness(1.03)}
+    .btnGhost{
+      background: rgba(255,255,255,.04);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .btnGhost:hover{transform: translateY(-1px); background: rgba(255,255,255,.07)}
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .mini{
+      padding:16px;
+    }
+    .mini h3{
+      margin:0 0 6px 0;
+      font-size:14px;
+      letter-spacing:.2px;
+      color: var(--muted);
+      font-weight:650;
+      text-transform: uppercase;
+    }
+    .mini p{margin:0; font-size:14px; color: var(--text)}
+    .mini .tiny{margin-top:10px; color:var(--muted); font-size:13px}
+
+    .grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+    }
+    .span6{grid-column: span 6}
+    .span12{grid-column: span 12}
+    @media (max-width: 900px){
+      .span6{grid-column: span 12}
+    }
+
+    h2{
+      margin:0 0 10px 0;
+      font-size:22px;
+      letter-spacing:-0.2px;
+    }
+    .muted{color:var(--muted)}
+    .list{
+      display:flex; flex-direction:column; gap:10px;
+      margin-top:12px;
+    }
+    .item{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding:12px 12px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .item:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.16);
+    }
+    .item b{display:block; margin-bottom:4px}
+    .item span{color:var(--muted); font-size:13px}
+
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top: 14px;
+    }
+    .kpi .box{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding:12px;
+      text-align:left;
+    }
+    .kpi .num{font-size:18px; font-weight:800}
+    .kpi .lab{color:var(--muted); font-size:12px; margin-top:2px}
+    @media (max-width: 520px){
+      .kpi{grid-template-columns:1fr}
+    }
+
+    .toolGrid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 900px){
+      .toolGrid{grid-template-columns: repeat(2, 1fr)}
+    }
+    @media (max-width: 520px){
+      .toolGrid{grid-template-columns: 1fr}
+    }
+    .tool{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding:14px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      min-height: 98px;
+    }
+    .tool:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.16);
+    }
+    .toolTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:8px;
+    }
+    .badge{
+      font-size:12px;
+      color:#0b0f17;
+      background: rgba(124,92,255,.95);
+      border-radius:999px;
+      padding:6px 8px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .tool h3{margin:0; font-size:16px}
+    .tool p{margin:6px 0 0 0; color:var(--muted); font-size:13px}
+
+    .expWrap{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .exp{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding:14px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .exp:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.16);
+    }
+    .exp .mark{
+      width:34px; height:34px; border-radius:12px;
+      background: rgba(124,92,255,.20);
+      border:1px solid rgba(124,92,255,.35);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      color: var(--text);
+      flex:0 0 auto;
+    }
+    .exp b{display:block; margin-bottom:4px}
+    .exp .desc{color:var(--muted); font-size:13px}
+
+    .buildGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px){
+      .buildGrid{grid-template-columns: 1fr}
+    }
+    .build{
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(255,255,255,.02);
+      border-radius: 16px;
+      padding:14px;
+      min-height: 110px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:10px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .build:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.30);
+    }
+    .build .top b{display:block}
+    .build .top span{display:block; color:var(--muted); font-size:13px; margin-top:4px}
+    .build .link{
+      font-size:13px; color:var(--muted);
+      text-decoration:none;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius: 12px;
+      display:inline-flex;
+      width:max-content;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .build .link:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.18);
+      color: var(--text);
+    }
+
+    .footer{
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .smallcaps{
+      letter-spacing:.22em;
+      text-transform: uppercase;
+      font-weight:700;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .spark{
+      display:inline-block;
+      width:10px; height:10px;
+      border-radius:3px;
+      background: rgba(124,92,255,.8);
+      transform: rotate(12deg);
+      margin-right: 8px;
+    }
+
+    /* tiny motion preference respect */
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none !important; scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Family AI Builder Lab home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Family AI Builder Lab</span>
+      </a>
+      <div class="navlinks" aria-label="Page navigation">
+        <a href="#why">Why</a>
+        <a href="#weekly">Weekly Experiment</a>
+        <a href="#tools">Tool of the Week</a>
+        <a href="#experiments">Experiment Ideas</a>
+        <a href="#builds">Hall of Builds</a>
+      </div>
+    </div>
+
+    <section class="hero" id="top">
+      <div class="card">
+        <div class="smallcaps"><span class="spark"></span>Lab Night Ritual</div>
+        <h1>We Build With AI.</h1>
+        <p class="sub">
+          This is our weekly family practice. We run one small experiment. We ship one real thing.
+          We learn by doing, not by watching.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn btnPrimary" href="#weekly" id="startBtn">Start This Week’s Experiment</a>
+          <a class="btn btnGhost" href="#experiments">Browse Experiment Ideas</a>
+        </div>
+
+        <div class="pillrow" aria-label="Quick rules">
+          <span class="pill"><b>Timebox</b> 45–90 min</span>
+          <span class="pill"><b>Demo</b> 3 min each</span>
+          <span class="pill"><b>Vote</b> fun categories</span>
+          <span class="pill"><b>Rule</b> finished beats fancy</span>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card mini">
+          <h3>Tonight’s recipe</h3>
+          <p><b>5 min</b> introduce the experiment</p>
+          <p><b>45 min</b> build</p>
+          <p><b>10 min</b> present</p>
+          <p><b>5 min</b> vote + celebrate</p>
+          <div class="tiny">No perfection allowed. Shipping is the win.</div>
+        </div>
+
+        <div class="card mini">
+          <h3>Points</h3>
+          <div class="kpi" role="list">
+            <div class="box" role="listitem">
+              <div class="num">1</div>
+              <div class="lab">Ship something</div>
+            </div>
+            <div class="box" role="listitem">
+              <div class="num">2</div>
+              <div class="lab">Remix someone</div>
+            </div>
+            <div class="box" role="listitem">
+              <div class="num">3</div>
+              <div class="lab">Teach-back</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card span6" id="why">
+        <h2>Why we do this</h2>
+        <div class="list" role="list">
+          <div class="item" role="listitem">
+            <b>Creativity</b>
+            <span>Small experiments create momentum. Momentum creates ideas.</span>
+          </div>
+          <div class="item" role="listitem">
+            <b>Confidence</b>
+            <span>When you ship something real every week, fear shrinks.</span>
+          </div>
+          <div class="item" role="listitem">
+            <b>Future skills</b>
+            <span>Builders learn faster. Builders adapt faster. Builders lead.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span6" id="weekly">
+        <h2>This week’s experiment</h2>
+        <p class="muted" style="margin:0 0 10px 0;">
+          Update this section each week. Keep it specific. Keep it finishable.
+        </p>
+
+        <div class="item" style="margin-top:12px;">
+          <b id="challengeTitle">Website Sprint: One Page Home Base</b>
+          <span id="challengeDetails">
+            Build a single-page “Home Base” site in 60 minutes. Include: 1 headline, 3 highlights, 1 image, and 1 button.
+            Ugly allowed. Must ship.
+          </span>
+        </div>
+
+        <div class="pillrow" style="margin-top:12px;">
+          <span class="pill"><b>Constraint</b> one page</span>
+          <span class="pill"><b>Output</b> link or file</span>
+          <span class="pill"><b>Share</b> 2-min demo</span>
+        </div>
+      </div>
+
+      <div class="card span12" id="tools">
+        <h2>Tool of the Week</h2>
+        <p class="muted" style="margin:0 0 10px 0;">
+          Use one tool as the “lead” each week. Use the others to compare or improve.
+        </p>
+
+        <div class="toolGrid" role="list">
+          <div class="tool" role="listitem">
+            <div class="toolTop">
+              <h3>ChatGPT</h3>
+              <span class="badge">Build</span>
+            </div>
+            <p>Fastest path to shipping. Great for generating HTML, checklists, and quick prototypes.</p>
+          </div>
+
+          <div class="tool" role="listitem">
+            <div class="toolTop">
+              <h3>Claude</h3>
+              <span class="badge">Refine</span>
+            </div>
+            <p>Strong at structure and clarity. Great for improving copy, logic, and tone.</p>
+          </div>
+
+          <div class="tool" role="listitem">
+            <div class="toolTop">
+              <h3>Gemini</h3>
+              <span class="badge">Create</span>
+            </div>
+            <p>Great for brainstorming names, branding, and creative variations. Useful for fast ideation.</p>
+          </div>
+
+          <div class="tool" role="listitem">
+            <div class="toolTop">
+              <h3>NotebookLM</h3>
+              <span class="badge">Learn</span>
+            </div>
+            <p>Best for “teach-back.” Upload sources, extract insights, then build something from them.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span12" id="experiments">
+        <h2>Experiment ideas that rotate</h2>
+        <p class="muted" style="margin:0 0 10px 0;">
+          Variety sustains attention. Predictability sustains habit. Same flow. New challenge.
+        </p>
+
+        <div class="expWrap" role="list">
+          <div class="exp" role="listitem">
+            <div class="mark">1</div>
+            <div>
+              <b>The Website Sprint</b>
+              <div class="desc">Build one page in 60 minutes. Ugly allowed. Must ship.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">2</div>
+            <div>
+              <b>The Teach-Back Challenge</b>
+              <div class="desc">NotebookLM: upload an article or PDF. Each person creates a 3-minute teach-back page.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">3</div>
+            <div>
+              <b>The Debate Night</b>
+              <div class="desc">Ask the same question to ChatGPT vs Claude vs Gemini. Vote on clarity, depth, creativity.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">4</div>
+            <div>
+              <b>The Remix Challenge</b>
+              <div class="desc">Take something built last week. Improve it using a different tool.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">5</div>
+            <div>
+              <b>The Micro-Business Experiment</b>
+              <div class="desc">Invent a one-page fake startup. Gemini for branding. Claude for copy. ChatGPT for structure.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">6</div>
+            <div>
+              <b>The Research Build</b>
+              <div class="desc">NotebookLM: generate 5 key insights. Build a visual page summarizing them.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">7</div>
+            <div>
+              <b>The Automation Game</b>
+              <div class="desc">Create a tiny system: meal planner, soccer tracker, habit scoreboard, gratitude log generator.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">8</div>
+            <div>
+              <b>The Prompt Engineering Game</b>
+              <div class="desc">Each person writes one powerful prompt. Everyone tests it. Best prompt wins.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">9</div>
+            <div>
+              <b>The AI + Identity Project</b>
+              <div class="desc">Create a personal dashboard: values, goals, learning edge, weekly focus.</div>
+            </div>
+          </div>
+
+          <div class="exp" role="listitem">
+            <div class="mark">10</div>
+            <div>
+              <b>The Reverse Engineering Challenge</b>
+              <div class="desc">Find a website you like. Recreate a simplified version using AI.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item" style="margin-top:14px;">
+          <b>Attention recipe</b>
+          <span>
+            Novelty, mastery, social recognition, clear finish lines.
+            Timebox: 45–90 minutes. Demo: 3 minutes each.
+            Vote: Most Useful, Most Unexpected, Most Likely to Become Real.
+          </span>
+        </div>
+      </div>
+
+      <div class="card span12" id="builds">
+        <h2>Hall of Builds</h2>
+        <p class="muted" style="margin:0 0 12px 0;">
+          Add links or screenshots each week. This becomes your family portfolio.
+        </p>
+
+        <div class="buildGrid" role="list">
+          <div class="build" role="listitem">
+            <div class="top">
+              <b>Build #1</b>
+              <span>Placeholder for a link and a short description.</span>
+            </div>
+            <a class="link" href="#" onclick="return false;">Add link</a>
+          </div>
+
+          <div class="build" role="listitem">
+            <div class="top">
+              <b>Build #2</b>
+              <span>Placeholder for a screenshot and a one-line lesson learned.</span>
+            </div>
+            <a class="link" href="#" onclick="return false;">Add screenshot</a>
+          </div>
+
+          <div class="build" role="listitem">
+            <div class="top">
+              <b>Build #3</b>
+              <span>Placeholder for “remix” projects and improvements.</span>
+            </div>
+            <a class="link" href="#" onclick="return false;">Add remix</a>
+          </div>
+        </div>
+
+        <div class="ctaRow" style="margin-top:16px;">
+          <a class="btn btnPrimary" href="#weekly">Start This Week’s Experiment</a>
+          <a class="btn btnGhost" href="#top">Back to top</a>
+        </div>
+
+        <div class="footer">
+          <div>
+            <span class="smallcaps">Sunday Lab Night</span>
+            <span style="margin-left:10px;">Same time. Same flow. New experiment.</span>
+          </div>
+          <div>Version 1.0 • Built by your family</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Minimal JS: smooth scroll for the primary CTA
+    (function(){
+      var btn = document.getElementById('startBtn');
+      if(!btn) return;
+      btn.addEventListener('click', function(e){
+        // anchor already points to #weekly, this just makes it smoother in browsers that support it
+        document.documentElement.style.scrollBehavior = 'smooth';
+        setTimeout(function(){ document.documentElement.style.scrollBehavior = ''; }, 800);
+      });
+    })();
+  </script>
+</body>
+</html>
